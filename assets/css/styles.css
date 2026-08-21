@@ -43,6 +43,15 @@
 
   /* Surfaces */
   --paper: #e4e0d7;
+  /* The rice: the off-white band across the bottom of the page, and the surface the
+     steam column rises from. Warmer than white, lighter than --paper. */
+  --rice: #faf8f1;
+  /* Height of that band, and the height the steam column starts from — one value so the
+     two cannot drift apart. In flow layouts the band's content (brand block + footer +
+     padding) measures 262-264px, so this floor is what actually decides the height; keep
+     it just above that. If the brand block or tagline ever grows, raise this or the steam
+     will start inside the band instead of on its edge. */
+  --ground-h: 268px;
   --card: rgba(255,254,251,0.74);
   --card-quiet: rgba(255,254,251,0.70);
   --card-hover: rgba(255,254,251,0.96);
@@ -136,7 +145,10 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   position: relative;
   width: 100%;
   min-height: 100vh;
-  padding-bottom: 40px;
+  /* A column so .ground can be pushed to the bottom edge with margin-top: auto. Without
+     it the band ends where the content ends and leaves page background below it. */
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--page-bg);
   font-family: var(--font-sans);
@@ -161,10 +173,13 @@ p { margin: 0; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 6vh;
+  /* Anchored to the top of the rice band so the column reads as steam coming off it. */
+  bottom: var(--ground-h);
   height: 60vh;
-  mask-image: linear-gradient(to top, transparent 0%, #000 9%, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 9%, #000 72%, transparent 100%);
+  /* Short bottom fade — the steam has to appear to leave the rice, not materialise
+     well above it. The long top fade is what makes it dissipate. */
+  mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 70%, transparent 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -325,6 +340,32 @@ p { margin: 0; }
 /* No `transform: translateX(-50%)` here, nor in nf-logo-in-flow: the -50%
    belongs to the absolute desktop position, where nf-logo-in supplies it. */
 
+/* --------------------------------------------------------------------------
+   The ground — the rice. An off-white band across the bottom of the page,
+   carrying the brand block and the footer.
+   -------------------------------------------------------------------------- */
+
+.ground {
+  position: relative;
+  margin-top: auto;
+  background: var(--rice);
+  min-height: var(--ground-h);
+  padding-bottom: 30px;
+}
+
+/* Soft lead-in above the band. A hard edge reads as a rectangle laid over the
+   page; this lets the rice bloom upward into the steam instead. */
+.ground::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 70px;
+  background: linear-gradient(to top, var(--rice), rgba(250, 248, 241, 0));
+  pointer-events: none;
+}
+
 .brand {
   margin: 56px auto 0;
   display: flex;
@@ -416,7 +457,23 @@ footer {
 
   .stage { height: 100vh; min-height: auto; padding-bottom: 0; }
 
-  .steam__field { bottom: 13vh; height: 87vh; }
+  /* The band is the bottom fifth of the viewport. The floor keeps the brand block
+     from outgrowing it on short screens, where 20vh is less than the block is tall
+     (it needs ~170px: a 133px brand block clearing its 4vh offset). */
+  .ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: max(20vh, 170px);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .ground::before { height: 9vh; }
+
+  /* Starts at the rice line and fills the rest of the viewport. */
+  .steam__field { bottom: max(20vh, 170px); height: calc(100vh - max(20vh, 170px)); }
 
   .grid {
     position: absolute;

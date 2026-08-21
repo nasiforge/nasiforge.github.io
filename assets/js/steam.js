@@ -19,6 +19,13 @@
      generator below hands out — the layout is deterministic, not random. */
   const CONFIG = { DENSITY: 20, INTENSITY: 1.8 };
 
+  /* Column geometry. The artifact scattered wisps across ±230px with a ±13–52px
+     sway, which read as a wide bank of fog. These coefficients narrow it to a
+     column rising from the centre of the rice line: ±95px of spread, 65–175px
+     wide wisps, ±6–21px of sway. Only the arithmetic applied to each draw
+     changed — the number and order of r() calls did not, so the field is still
+     the same deterministic sequence. */
+
   const field = document.querySelector('.steam__field');
   if (!field) return;
 
@@ -56,14 +63,14 @@
      haze, so the bottom of the stage still glows without anything moving. */
   if (!reduceMotion) {
     for (let i = 0; i < count; i++) {
-      const w = 90 + r() * 230;
+      const w = 65 + r() * 110;
       const h = 280 + r() * 430;
-      const x = (r() - 0.5) * 460;
+      const x = (r() - 0.5) * 190;
       const dur = 13 + r() * 15;
       const delay = -r() * dur;
       const blur = 12 + r() * 28;
       const alpha = Math.min(0.95, (0.3 + r() * 0.5) * intensity);
-      const sway = 26 + r() * 78;
+      const sway = 12 + r() * 30;
       const swayDur = 4.5 + r() * 5.5;
 
       const wisp = document.createElement('div');
@@ -103,9 +110,9 @@
     'position: absolute;' +
     'left: 50%;' +
     'bottom: -60px;' +
-    'width: 620px;' +
+    'width: 300px;' +
     'height: 300px;' +
-    'margin-left: -310px;' +
+    'margin-left: -150px;' +
     'background: radial-gradient(ellipse at 50% 82%, rgba(255,255,254,' +
       (0.6 * intensity).toFixed(2) + ') 0%, rgba(255,255,253,0) 68%);' +
     'filter: blur(30px);';

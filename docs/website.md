@@ -173,3 +173,19 @@ Porting it meant removing that runtime entirely:
 - **Text tones were raised to clear WCAG AA.** The design's original alphas failed 4.5:1;
   the values now sit at the minimum that passes against the worst-case composited backdrop,
   with the original's tonal ordering preserved.
+- **The rice.** An off-white band (`--rice`) now runs across the bottom of the page carrying
+  the brand block and the footer — the bottom fifth of the viewport on desktop
+  (`max(20vh, 170px)`; the floor stops a short viewport pushing the brand out of the band),
+  and a bottom-anchored block of `--ground-h` in flow layouts. `.stage` is a flex column so
+  `.ground` can take `margin-top: auto` and reach the page bottom; without that the band
+  ended where the content ended and left bare background beneath it.
+- **The steam is a column, not a bank.** The artifact scattered wisps across ±230px with a
+  ±13–52px sway, reading as fog across the whole width. The coefficients in `steam.js` now
+  produce a plume rising from the centre of the rice line: ±95px of spread, 65–175px wisps,
+  ±6–21px of sway, and a 300px haze instead of 620px. **Only the arithmetic applied to each
+  draw changed — the number and order of `r()` calls did not**, so the field is still the
+  same deterministic sequence and the LCG contract above still holds.
+- **`--ground-h` is shared** between `.ground`'s height and `.steam__field`'s `bottom`, so
+  the column always starts exactly on the rice line. In flow layouts the band's content
+  measures 262–264px, so that token is what decides the height; if the brand block or the
+  tagline grows past it, raise the token or the steam will start inside the band.
