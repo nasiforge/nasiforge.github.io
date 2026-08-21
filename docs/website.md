@@ -35,32 +35,60 @@ docs/website.md                  this file
 .nojekyll                        never run the published output through Jekyll
 robots.txt                       allows everything, points at the sitemap
 sitemap.xml                      the single URL
-.github/workflows/deploy.yml     publishes to GitHub Pages
+.github/workflows/static.yml     publishes to GitHub Pages
 ```
 
 ## Deploy
 
 The site is published to GitHub Pages at **<https://nasiforge.github.io/>** by
-`.github/workflows/deploy.yml`, on every push to `main` and on demand from the Actions tab.
+`.github/workflows/static.yml` — GitHub's default "Deploy static content to Pages" starter —
+on every push to `main` and on demand from the Actions tab.
 
 The repo is named `nasiforge.github.io`, which makes it the organisation's Pages site: it is
 served from the domain **root**, not a `/repo-name/` subpath. Every asset path in the page is
 relative, so it works either way, but that is why nothing needs a base path.
 
-There is still no build step. The workflow copies `index.html`, `assets/` and the four Pages
-control files into `_site/` and uploads that directory as the Pages artifact.
-`.design-source/` and `docs/` are never copied, so they stay in the repo as the provenance
-record but never reach the web. The copy list is an *allowlist*: a new top-level file is not
-published until someone names it in the workflow, which is why a stray reference file cannot
-leak by accident.
-
 Pages is configured with **Settings → Pages → Source: GitHub Actions** (`build_type:
-workflow`). With the default "Deploy from a branch" the `configure-pages` step fails outright
-with `Get Pages site failed` — that is the most common reason a first deploy goes red.
+workflow`). With "Deploy from a branch" the `configure-pages` step fails outright with
+`Get Pages site failed`.
 
-Branch-based deploys would also serve the repository root, which would publish
-`.design-source/` (including the 69KB DC runtime) and `docs/`. The Actions flow is what keeps
-them tracked but unpublished.
+### What gets published, and what that costs
+
+The default workflow uploads `path: '.'` — the **entire repository**. There is no build step
+and no filtering, so everything tracked here is served, including `.design-source/` (the
+verbatim Claude Design import, with its 69KB DC runtime) and `docs/`. None of it is loaded by
+the page and none of it is sensitive, but it is all publicly fetchable:
+
+```
+https://nasiforge.github.io/.design-source/support.js
+https://nasiforge.github.io/docs/plan.md
+```
+
+If you would rather they stayed unpublished, the fix is to assemble an allowlisted publish
+directory and upload that instead of `.`:
+
+```yaml
+      - name: Assemble the publish directory
+        run: |
+          set -euo pipefail
+          rm -rf _site && mkdir -p _site
+          cp index.html  _site/
+          cp -R assets   _site/assets
+          cp .nojekyll robots.txt sitemap.xml _site/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+```
+
+`include-hidden-files` is not cosmetic there: `upload-pages-artifact` tars with
+`--exclude=.[^/]*`, so without it `.nojekyll` is silently dropped. (On the Actions flow Jekyll
+never runs anyway, so `.nojekyll` is belt-and-braces either way.)
+
+Only ever run **one** deploy workflow. Two workflows triggering on the same push share the
+`pages` concurrency group and race — whichever finishes last wins, which makes what is live
+non-deterministic.
 
 ## Moving to nasiforge.com later
 
