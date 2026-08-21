@@ -46,18 +46,25 @@
   /* The rice: the off-white band across the bottom of the page, and the surface the
      steam column rises from. Warmer than white, lighter than --paper. */
   --rice: #faf8f1;
-  /* Height of that band, and the height the steam column starts from — one value so the
-     two cannot drift apart. In flow layouts the band's content (brand block + footer +
-     padding) measures 262-264px, so this floor is what actually decides the height; keep
-     it just above that. If the brand block or tagline ever grows, raise this or the steam
-     will start inside the band instead of on its edge. */
-  --ground-h: 268px;
+  /* Height of the band, and the height the steam column starts from — one value so the
+     two cannot drift apart, and ONE formula at every width so the band is the same
+     fraction of the viewport everywhere. The 172px floor only binds on viewports under
+     860px tall, and exists so the band can always hold its own content: ~162px for the
+     flow bar, and 133px + the 4vh offset for the absolutely placed desktop lockup. Keep
+     both under 172px, or the band stops matching this token and the steam drifts off the
+     rice line. */
+  --ground-h: max(20vh, 172px);
   --card: rgba(255,254,251,0.74);
   --card-quiet: rgba(255,254,251,0.70);
   --card-hover: rgba(255,254,251,0.96);
   --card-border: rgba(23,21,15,0.13);
   --card-shadow: 0 16px 34px -22px rgba(23,21,15,0.5);
   --card-shadow-hover: 0 26px 44px -24px rgba(23,21,15,0.55);
+  /* Suspended, not lifted: a shadow thrown further down and softer, plus a close
+     contact shadow so the card still reads as a physical object. */
+  --card-shadow-float:
+    0 36px 52px -28px rgba(23,21,15,0.40),
+    0 12px 22px -16px rgba(23,21,15,0.22);
   --page-bg: radial-gradient(120% 90% at 50% 100%, #f2efe9 0%, #e6e2d9 45%, #d9d4c9 100%);
 
   /* Type */
@@ -116,6 +123,12 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 @keyframes nf-float {
   from { transform: translate3d(0, -3px, 0) rotate(-0.3deg); }
   to   { transform: translate3d(0, 3px, 0) rotate(0.32deg); }
+}
+/* Hovered cards leave the idle drift for a slower, deeper bob — caught by the updraft
+   rather than held still. Starts near nf-float's range so the swap does not snap. */
+@keyframes nf-buoy {
+  from { transform: translate3d(0, -2px, 0) rotate(-0.35deg); }
+  to   { transform: translate3d(0, -9px, 0) rotate(0.4deg); }
 }
 @keyframes nf-in {
   from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(3px); }
@@ -348,9 +361,14 @@ p { margin: 0; }
 .ground {
   position: relative;
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   background: var(--rice);
   min-height: var(--ground-h);
-  padding-bottom: 30px;
+  padding: 18px 20px;
 }
 
 /* Soft lead-in above the band. A hard edge reads as a rectangle laid over the
@@ -367,11 +385,10 @@ p { margin: 0; }
 }
 
 .brand {
-  margin: 56px auto 0;
+  margin: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   animation: nf-logo-in-flow 1.4s var(--ease) 0.05s both;
 }
 
@@ -391,10 +408,10 @@ p { margin: 0; }
 .brand__tagline {
   font-family: var(--font-mono);
   font-size: 11px;
+  line-height: 1.55;
   letter-spacing: 0.05em;
   color: var(--text-tagline);
-  text-align: center;
-  max-width: 420px;
+  max-width: 260px;
   text-wrap: pretty;
 }
 
@@ -406,7 +423,6 @@ footer {
   display: flex;
   justify-content: center;
   gap: 18px;
-  margin-top: 30px;
 }
 
 .corner {
@@ -465,15 +481,16 @@ footer {
     left: 0;
     right: 0;
     bottom: 0;
-    height: max(20vh, 170px);
+    height: var(--ground-h);
     min-height: 0;
-    padding-bottom: 0;
+    display: block;
+    padding: 0;
   }
 
   .ground::before { height: 9vh; }
 
   /* Starts at the rice line and fills the rest of the viewport. */
-  .steam__field { bottom: max(20vh, 170px); height: calc(100vh - max(20vh, 170px)); }
+  .steam__field { bottom: var(--ground-h); height: calc(100vh - var(--ground-h)); }
 
   .grid {
     position: absolute;
@@ -500,12 +517,22 @@ footer {
 
   .card { max-width: var(--w); }
 
+  /* Back to the centred stack the design draws. The base lays the lockup out as a bar
+     so it fits a 20vh band in flow; with the band absolutely positioned here there is
+     room for the original arrangement. */
   .brand {
     position: absolute;
     left: 50%;
     bottom: 4vh;
     margin: 0;
+    flex-direction: column;
+    gap: 18px;
     animation-name: nf-logo-in;
+  }
+
+  .brand__tagline {
+    text-align: center;
+    max-width: 420px;
   }
 
   footer {
@@ -542,6 +569,8 @@ footer {
     transform 0.4s var(--ease),
     background 0.45s,
     box-shadow 0.45s,
+    backdrop-filter 0.45s,
+    -webkit-backdrop-filter 0.45s,
     border-color 0.45s ease;
 }
 
@@ -593,7 +622,33 @@ footer {
    nf-float only animates `transform`, leaving .cell__float's opacity free to
    be set and transitioned. */
 .cell__float {
+  position: relative;
+  /* Forces a stacking context so the plume's z-index: -1 stays behind the card and does
+     not fall behind .stage's background. nf-float's transform would do this too, but not
+     under prefers-reduced-motion, where the animation is removed. */
+  isolation: isolate;
   transition: opacity 0.35s ease;
+}
+
+/* The steam the card floats in. A soft plume behind and below it, blooming upward on
+   hover so the card reads as suspended in the column rather than sitting on the page. */
+.cell__float::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -20%;
+  width: 152%;
+  height: 168%;
+  transform: translateX(-50%) translateY(8px) scale(0.88);
+  background: radial-gradient(ellipse at 50% 68%,
+    rgba(255, 255, 254, 0.9) 0%,
+    rgba(255, 255, 253, 0.42) 42%,
+    rgba(255, 255, 252, 0) 72%);
+  filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
 }
 
 a:focus-visible {
@@ -609,10 +664,12 @@ a:focus-visible {
   .card:hover,
   .card:focus-within {
     font-size: 11px;
-    transform: translateY(-4px);
+    transform: translateY(-8px);
     background: var(--card-hover);
-    box-shadow: var(--card-shadow-hover);
+    box-shadow: var(--card-shadow-float);
     border-color: var(--ink);
+    backdrop-filter: blur(13px) saturate(1.12);
+    -webkit-backdrop-filter: blur(13px) saturate(1.12);
   }
 
   .card:hover::before,
@@ -627,10 +684,19 @@ a:focus-visible {
     letter-spacing: 0.18em;
   }
 
-  /* Hold still under the pointer. :has() is baseline; where it is missing the
-     selector is simply dropped and the card keeps drifting — nothing breaks. */
+  /* Caught by the updraft. The idle drift gives way to a slower, deeper bob, and the
+     plume behind the card blooms up around it. :has() is baseline; where it is missing
+     both selectors are simply dropped and the card keeps drifting — nothing breaks. */
   .cell__float:has(.card:hover),
-  .cell__float:has(.card:focus-within) { animation-play-state: paused; }
+  .cell__float:has(.card:focus-within) {
+    animation: nf-buoy 3.6s ease-in-out infinite alternate;
+  }
+
+  .cell__float:has(.card:hover)::before,
+  .cell__float:has(.card:focus-within)::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
 
   /* Recede the rest. */
   .grid:has(.card:hover) .cell:not(:has(.card:hover)) .cell__float,
@@ -700,4 +766,20 @@ a:focus-visible {
 
   .card:hover,
   .card:focus-within { transform: none; }
+
+  /* .cell__float:has(...) outranks the plain .cell__float reset above, so the buoy has
+     to be cancelled explicitly or hovering would start a loop that reduced motion is
+     meant to prevent. */
+  .cell__float:has(.card:hover),
+  .cell__float:has(.card:focus-within) {
+    animation: none;
+    transform: none;
+  }
+
+  /* The plume still appears — it just does not travel. Parked at its final transform so
+     only opacity changes. */
+  .cell__float::before {
+    transform: translateX(-50%) scale(1);
+    transition: opacity 0.5s var(--ease);
+  }
 }

@@ -186,6 +186,26 @@ Porting it meant removing that runtime entirely:
   draw changed — the number and order of `r()` calls did not**, so the field is still the
   same deterministic sequence and the LCG contract above still holds.
 - **`--ground-h` is shared** between `.ground`'s height and `.steam__field`'s `bottom`, so
-  the column always starts exactly on the rice line. In flow layouts the band's content
-  measures 262–264px, so that token is what decides the height; if the brand block or the
-  tagline grows past it, raise the token or the steam will start inside the band.
+  the column always starts exactly on the rice line. It is `max(20vh, 172px)` — **one
+  formula at every width**, so the band is the same fraction of the viewport everywhere.
+  The floor only binds below roughly an 860px-tall viewport, and exists because the band
+  must always hold its own content: ~162px for the flow bar, and 133px plus the 4vh offset
+  for the absolutely placed desktop lockup. **Keep both under 172px** or the band stops
+  matching the token and the steam drifts off the rice line.
+- **The brand lockup is a bar in flow, a stack on desktop.** Stacked it measures ~200px,
+  which no viewport under 1000px tall can give 20vh to — that is why the band used to be
+  29% of a tablet screen. Laid out as a row (mark beside tagline, corners beneath) it is
+  ~162px and fits everywhere. The desktop breakpoint restores the centred stack, since the
+  absolutely positioned band has the room.
+- **Cards float in the steam on hover.** `.cell__float::before` is a blurred white plume
+  behind the card that blooms up on hover; the idle `nf-float` drift is replaced by
+  `nf-buoy`, a slower and deeper bob; the lift goes to 8px; the shadow becomes
+  `--card-shadow-float`, thrown further down and softer with a close contact shadow; and
+  `backdrop-filter` deepens to `blur(13px)` so more steam appears to sit between the card
+  and the page. `.cell__float` carries `isolation: isolate` so the plume's `z-index: -1`
+  cannot fall behind `.stage`'s background when reduced motion removes the transform that
+  would otherwise create the stacking context.
+- **Reduced motion cancels the buoy explicitly.** `.cell__float:has(.card:hover)` has the
+  same specificity as the plain `.cell__float` reset, so source order decides — which is
+  why the reduced-motion block must stay last. The plume still fades in; it just does not
+  travel.
