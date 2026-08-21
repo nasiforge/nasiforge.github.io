@@ -198,6 +198,14 @@ Porting it meant removing that runtime entirely:
   paints an opaque rice background, `.brand` needs `z-index: 2` at the desktop breakpoint —
   without it the lockup is painted over and vanishes. Geometry checks do not catch this;
   only looking at a screenshot does.
+- **A steam halo sits behind the masthead logo.** `.brand__mark::before` is a circular
+  radial gradient with a slow `nf-halo` breathe, blurred 15px and centred on the mark — it
+  lifts the lockup off the flat page where the logo leads. It is scoped to flow layouts and
+  switched off with `content: none` at the desktop breakpoint, where the lockup already
+  sits at the foot of the steam column. Reduced motion keeps it, held still. `.brand__mark`
+  carries `isolation: isolate` so the halo's `z-index: -1` cannot fall behind the stage.
+- **`.brand__mark` is `flex: none`.** As a flex row item it was being compressed to 74px at
+  390px wide and 58px at 320px; the tagline gives up width instead.
 - **The brand lockup is a bar in flow, a stack on desktop.** Stacked it measures ~200px,
   which no viewport under 1000px tall can give 20vh to — that is why the band used to be
   29% of a tablet screen. Laid out as a row (mark beside tagline, corners beneath) it is

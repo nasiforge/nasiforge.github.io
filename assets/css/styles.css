@@ -130,6 +130,12 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   from { transform: translate3d(0, -2px, 0) rotate(-0.35deg); }
   to   { transform: translate3d(0, -9px, 0) rotate(0.4deg); }
 }
+/* The halo behind the masthead logo: steam gathering around the mark. Breathes rather
+   than pulses, and drifts fractionally upward so it reads as rising. */
+@keyframes nf-halo {
+  from { transform: translate(-50%, -46%) scale(0.9);  opacity: 0.72; }
+  to   { transform: translate(-50%, -52%) scale(1.08); opacity: 1; }
+}
 @keyframes nf-in {
   from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(3px); }
   to   { opacity: 1; transform: none; filter: blur(0); }
@@ -397,9 +403,37 @@ p { margin: 0; }
 }
 
 .brand__mark {
+  position: relative;
+  /* Never let flex compress the mark. As a row item it was shrinking to 74px at 390px wide
+     and 58px at 320px; the tagline gives up width instead. */
+  flex: none;
+  /* Own stacking context so the halo's z-index: -1 stays behind the mark and cannot fall
+     behind .stage's background — .brand's animation would supply one, but reduced motion
+     removes it. */
+  isolation: isolate;
   width: calc(var(--logo-w) + 12px);
   aspect-ratio: 275 / 210;
   max-width: 86vw;
+}
+
+/* Circular steam behind the mark, lifting it off the flat page. Flow layouts only — on
+   desktop the lockup already sits at the foot of the steam column. */
+.brand__mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 225%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -49%) scale(1);
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 255, 254, 0.95) 0%,
+    rgba(255, 255, 253, 0.5) 36%,
+    rgba(255, 255, 252, 0) 70%);
+  filter: blur(15px);
+  pointer-events: none;
+  animation: nf-halo 7.5s ease-in-out infinite alternate;
 }
 
 .brand__mark img {
@@ -410,6 +444,9 @@ p { margin: 0; }
 }
 
 .brand__tagline {
+  /* Defensive: a flex item's automatic minimum size is min-content, so a longer tagline
+     could refuse to shrink and overflow the row. Nothing overflows today. */
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.55;
@@ -538,6 +575,8 @@ footer {
     gap: 18px;
     animation-name: nf-logo-in;
   }
+
+  .brand__mark::before { content: none; }
 
   .brand__tagline {
     text-align: center;
@@ -783,6 +822,13 @@ a:focus-visible {
   .cell__float:has(.card:focus-within) {
     animation: none;
     transform: none;
+  }
+
+  /* Steam halo behind the masthead: present, but not breathing. */
+  .brand__mark::before {
+    animation: none;
+    transform: translate(-50%, -49%) scale(1);
+    opacity: 0.9;
   }
 
   /* The plume still appears — it just does not travel. Parked at its final transform so
