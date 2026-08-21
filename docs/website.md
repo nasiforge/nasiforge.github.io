@@ -56,7 +56,7 @@ First-time setup, in this order:
 **1. Create the repo and push.**
 
 ```
-git remote add origin git@github.com:<user>/nasi-forge-website.git
+git remote add origin https://github.com/nasiforge/nasi-forge-website.git
 git push -u origin main
 ```
 
@@ -77,11 +77,11 @@ AAAA   nasiforge.com   2606:50c0:8000::153
 AAAA   nasiforge.com   2606:50c0:8001::153
 AAAA   nasiforge.com   2606:50c0:8002::153
 AAAA   nasiforge.com   2606:50c0:8003::153
-CNAME  www             <user>.github.io
+CNAME  www             nasiforge.github.io
 ```
 
-The `www` record points at `<user>.github.io` — the bare user domain, **without** the
-repository name. Check propagation with `dig +short nasiforge.com` before expecting the
+The `www` record points at `nasiforge.github.io` — the bare organisation domain, **without**
+the repository name. Check propagation with `dig +short nasiforge.com` before expecting the
 domain to serve anything.
 
 **4. Settings → Pages → Enforce HTTPS**, once the certificate has been issued.
