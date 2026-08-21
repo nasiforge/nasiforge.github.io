@@ -1,0 +1,90 @@
+# Publish the Nasi Forge site to GitHub Pages on the custom domain nasiforge.com.
+#
+# This uses the modern Pages *artifact* flow (configure-pages -> upload-pages-artifact ->
+# deploy-pages), not the legacy gh-pages branch. Nothing is committed back to the repo.
+#
+# NOTE: this workflow does nothing until someone sets Settings -> Pages -> Source to
+# "GitHub Actions". With the default "Deploy from a branch" the deploy-pages step fails.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets a human re-publish from the Actions tab without an empty commit — useful after
+  # changing the Pages settings or the custom domain.
+  workflow_dispatch:
+
+# Least privilege for the artifact flow: read the code, write a Pages deployment, and
+# mint the OIDC token deploy-pages uses to authenticate the deployment.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One Pages deployment at a time. cancel-in-progress is false on purpose: cancelling a
+# deployment that is already being rolled out can leave the live site half-updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      # There is no build step, so the publish directory is assembled by hand.
+      #
+      # Why assemble instead of uploading the repo root: the repo intentionally tracks
+      # material that must never be served — .design-source/ (the verbatim Claude Design
+      # artifact, including a 69KB proprietary runtime) and docs/plan.md. Those are
+      # provenance records, not website.
+      #
+      # This is an ALLOWLIST, not a copy-everything-then-delete. A denylist has to be
+      # updated every time someone adds a new reference file, and silently leaks it if
+      # they forget. An allowlist fails closed: a new top-level file simply is not
+      # published until it is named here.
+      #
+      # `set -euo pipefail` means a missing source file aborts the deploy loudly rather
+      # than quietly publishing an incomplete site.
+      - name: Assemble the publish directory
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+
+          # The site itself.
+          cp index.html  _site/
+          cp -R assets   _site/assets
+
+          # Pages control files. These have to be inside the artifact — a CNAME sitting
+          # only in the repo root does nothing when what gets published is _site/.
+          cp CNAME       _site/   # binds the deployment to nasiforge.com
+          cp .nojekyll   _site/   # belt-and-braces: never run the output through Jekyll
+          cp robots.txt  _site/
+          cp sitemap.xml _site/
+
+          echo "::group::Publish directory contents"
+          find _site -mindepth 1 | sort
+          echo "::endgroup::"
+
+      # include-hidden-files is REQUIRED, not cosmetic: upload-pages-artifact tars the
+      # directory with `--exclude=.[^/]*` unless this is true, which would silently drop
+      # .nojekyll from the artifact. _site/ is assembled by the allowlist above, so the
+      # only dotfile this can possibly include is the .nojekyll we just copied in.
+      - name: Upload the publish directory as a Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

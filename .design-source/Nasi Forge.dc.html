@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #e4e0d7; }
+  * { box-sizing: border-box; }
+  a { color: #17150f; text-decoration: none; border-bottom: 1px solid rgba(23,21,15,0.3); }
+  a:hover { color: #6b5f3f; border-bottom-color: #6b5f3f; }
+  @keyframes nf-rise {
+    0%   { transform: translateY(18%) scale(0.5); opacity: 0; }
+    14%  { opacity: 1; }
+    68%  { opacity: 0.5; }
+    100% { transform: translateY(-92vh) scale(1.75); opacity: 0; }
+  }
+  @keyframes nf-sway {
+    from { transform: translateX(-1em); }
+    to   { transform: translateX(1em); }
+  }
+  @keyframes nf-float {
+    from { transform: translate3d(0, -3px, 0) rotate(-0.3deg); }
+    to   { transform: translate3d(0, 3px, 0) rotate(0.32deg); }
+  }
+  @keyframes nf-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); filter: blur(3px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes nf-logo-in {
+    from { opacity: 0; transform: translate(-50%, 18px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+  }
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 100vh; overflow: hidden; background: radial-gradient(120% 90% at 50% 100%, #f2efe9 0%, #e6e2d9 45%, #d9d4c9 100%); font-family: 'Space Grotesk', Helvetica, sans-serif; color: #17150f;">
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none; overflow: hidden;">
+    <div style="position: absolute; left: 0; right: 0; bottom: 13vh; height: 87vh; mask-image: linear-gradient(to top, transparent 0%, #000 9%, #000 72%, transparent 100%); -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 9%, #000 72%, transparent 100%);">
+      {{ steam }}
+    </div>
+  </div>
+
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: max(240px, calc(96vh - 230px)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 42px 18px; padding: 22px 26px 0;">
+
+    <div style="grid-column: 1; grid-row: 1; align-self: start; justify-self: start; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 0.35s both;">
+      <div style="animation: nf-float 11s ease-in-out -1.4s infinite alternate;">
+        <div style="width: 100%; max-width: 244px; font-size: 0; padding: 15px 17px 16px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.74); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 9px;">Project</div>
+          <div style="font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15;"><a href="https://sama2.my" target="_blank" rel="noopener">sama2.my</a></div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">A link-in-bio platform, built and run in-house.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 2; grid-row: 1; align-self: start; justify-self: center; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 0.75s both;">
+      <div style="animation: nf-float 13s ease-in-out -5s infinite alternate;">
+        <div style="width: 100%; max-width: 232px; font-size: 0; padding: 15px 17px 16px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.74); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 9px;">Supreme Ruler</div>
+          <div style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2;">Jeannette Goon</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">Partner since 2022. Strategy and product.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 3; grid-row: 1; align-self: start; justify-self: end; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 1.15s both;">
+      <div style="animation: nf-float 10s ease-in-out -3.2s infinite alternate;">
+        <div style="width: 100%; max-width: 218px; font-size: 0; padding: 15px 17px 16px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.74); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 9px;">CTO</div>
+          <div style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2;">Faris Roslan</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">Full-stack developer. Builds the things.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 4; grid-row: 1; align-self: start; justify-self: end; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 0.95s both;">
+      <div style="animation: nf-float 12s ease-in-out -7s infinite alternate;">
+        <div style="width: 100%; max-width: 238px; font-size: 0; padding: 15px 17px 16px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.74); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 9px;">Project Manager</div>
+          <div style="font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2;">Rudzainy Rahman</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">UI/UX and Rails. Keeps the work shipping.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 1; grid-row: 2; align-self: end; justify-self: start; margin-left: 14px; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 1.9s both;">
+      <div style="animation: nf-float 9.5s ease-in-out -6.3s infinite alternate;">
+        <div style="width: 100%; max-width: 226px; font-size: 0; padding: 14px 17px 15px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.7); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 8px;">Service</div>
+          <div style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3;">Web &amp; mobile development</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">Standalone apps, add-ons and plugins.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 2; grid-row: 2; align-self: end; justify-self: center; margin-bottom: 12px; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 2.2s both;">
+      <div style="animation: nf-float 11.5s ease-in-out -4.4s infinite alternate;">
+        <div style="width: 100%; max-width: 222px; font-size: 0; padding: 14px 17px 15px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.7); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 8px;">Service</div>
+          <div style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3;">Digital project consultation</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">A strategy set by your goals and resources.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 3; grid-row: 2; align-self: end; justify-self: start; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 2.5s both;">
+      <div style="animation: nf-float 12.5s ease-in-out -8.1s infinite alternate;">
+        <div style="width: 100%; max-width: 226px; font-size: 0; padding: 14px 17px 15px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.7); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 8px;">Service</div>
+          <div style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3;">Digital communication consultation</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.55; color: rgba(23,21,15,0.58); margin-top: 1.4em;">Kept running to plan.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: 4; grid-row: 2; align-self: end; justify-self: end; animation: nf-in 1s cubic-bezier(0.2,0.8,0.2,1) 1.5s both;">
+      <div style="animation: nf-float 14s ease-in-out -2.1s infinite alternate;">
+        <div style="width: 100%; max-width: 250px; font-size: 0; padding: 15px 17px 16px; border-radius: 3px; border: 1px solid rgba(23,21,15,0.13); background: rgba(255,254,251,0.74); backdrop-filter: blur(7px) saturate(1.06); -webkit-backdrop-filter: blur(7px) saturate(1.06); box-shadow: 0 16px 34px -22px rgba(23,21,15,0.5); transition: font-size 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.4s cubic-bezier(0.2,0.8,0.2,1), background 0.45s, box-shadow 0.45s, border-color 0.45s ease;" style-hover="font-size: 11px; transform: translateY(-4px); background: rgba(255,254,251,0.96); box-shadow: 0 26px 44px -24px rgba(23,21,15,0.55); border-color: #17150f;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.45); margin-bottom: 9px;">Contact</div>
+          <div style="font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3;"><a href="mailto:hello@nasiforge.com">hello@nasiforge.com</a></div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: inherit; line-height: 1.6; color: rgba(23,21,15,0.58); margin-top: 1.4em;">Nasi Forge PLT<br>Reg. No. 202204001348<br>(LLP0031626-LGN)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="position: absolute; left: 50%; bottom: 4vh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 18px; animation: nf-logo-in 1.4s cubic-bezier(0.2,0.8,0.2,1) 0.05s both;">
+    <div style="position: relative; width: {{ boxW }}px; height: {{ boxH }}px; max-width: 86vw; overflow: hidden;">
+      <img src="uploads/nasi-forge.png" alt="Nasi Forge" width="{{ imgW }}" style="position: absolute; left: {{ offL }}px; top: {{ offT }}px; display: block; height: auto;">
+    </div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: rgba(23,21,15,0.6); text-align: center; max-width: 420px; text-wrap: pretty;">We forge digital solutions for growth-ready organizations.</div>
+  </div>
+
+  <div style="position: absolute; left: 26px; bottom: 22px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(23,21,15,0.38);">Kuala Lumpur, MY</div>
+  <div style="position: absolute; right: 26px; bottom: 22px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(23,21,15,0.38);">Est. 2022</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;steamIntensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.8,&quot;min&quot;:0.2,&quot;max&quot;:1.8,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Steam&quot;},&quot;steamDensity&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:20,&quot;min&quot;:4,&quot;max&quot;:48,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Steam&quot;},&quot;logoWidth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:120,&quot;min&quot;:120,&quot;max&quot;:280,&quot;step&quot;:4,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Logo&quot;}}">
+class Component extends DCLogic {
+  buildSteam(count, intensity) {
+    let s = 20260815;
+    const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+    const wisps = [];
+    for (let i = 0; i < count; i++) {
+      const w = 90 + r() * 230;
+      const h = 280 + r() * 430;
+      const x = (r() - 0.5) * 460;
+      const dur = 13 + r() * 15;
+      const delay = -r() * dur;
+      const blur = 12 + r() * 28;
+      const alpha = Math.min(0.95, (0.3 + r() * 0.5) * intensity);
+      const sway = 26 + r() * 78;
+      const swayDur = 4.5 + r() * 5.5;
+      wisps.push(React.createElement('div', {
+        key: 'w' + i,
+        style: {
+          position: 'absolute', left: '50%', bottom: 0, width: w, height: h,
+          marginLeft: x - w / 2, willChange: 'transform, opacity',
+          animation: 'nf-rise ' + dur.toFixed(2) + 's linear ' + delay.toFixed(2) + 's infinite'
+        }
+      }, React.createElement('div', {
+        style: {
+          width: '100%', height: '100%', fontSize: sway / 2,
+          background: 'radial-gradient(ellipse at 50% 78%, rgba(255,255,254,' + alpha.toFixed(3) + ') 0%, rgba(255,255,253,' + (alpha * 0.55).toFixed(3) + ') 38%, rgba(255,255,252,0) 70%)',
+          filter: 'blur(' + blur.toFixed(1) + 'px)',
+          animation: 'nf-sway ' + swayDur.toFixed(2) + 's ease-in-out ' + (-r() * swayDur).toFixed(2) + 's infinite alternate'
+        }
+      })));
+    }
+    wisps.push(React.createElement('div', {
+      key: 'haze',
+      style: {
+        position: 'absolute', left: '50%', bottom: -60, width: 620, height: 300, marginLeft: -310,
+        background: 'radial-gradient(ellipse at 50% 82%, rgba(255,255,254,' + (0.6 * intensity).toFixed(2) + ') 0%, rgba(255,255,253,0) 68%)',
+        filter: 'blur(30px)'
+      }
+    }));
+    return wisps;
+  }
+  renderVals() {
+    const count = Math.max(1, Math.round(this.props.steamDensity ?? 20));
+    const intensity = this.props.steamIntensity ?? 1;
+    const key = count + ':' + intensity;
+    if (this._key !== key) { this._key = key; this._steam = this.buildSteam(count, intensity); }
+    const art = Math.min(280, Math.max(120, this.props.logoWidth ?? 128));
+    const imgW = Math.round(art / 0.3693);
+    return {
+      steam: this._steam,
+      boxW: Math.round(art) + 12,
+      boxH: Math.round(imgW * 0.2733) + 12,
+      imgW: imgW,
+      offL: -Math.round(imgW * 0.3176) + 6,
+      offT: -Math.round(imgW * 0.1256) + 6
+    };
+  }
+}
+</script>
+</body>
+</html>

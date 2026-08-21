@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Single-page site: one URL. No <lastmod> is emitted deliberately — the repo has no
+  publication history to derive an honest date from, and a fabricated or perpetually
+  "today" lastmod is worse than none. Add one here if/when the content actually changes.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://nasiforge.com/</loc>
+  </url>
+</urlset>

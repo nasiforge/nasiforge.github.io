@@ -1,0 +1,5 @@
+# https://nasiforge.com/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://nasiforge.com/sitemap.xml

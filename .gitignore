@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Publish output
+# .github/workflows/deploy.yml assembles the site into _site/ before uploading it as the
+# Pages artifact. Running those same copy commands locally must not dirty the repo.
+# NOTE: .design-source/ is deliberately NOT ignored — it is the provenance record and
+# stays tracked. It is kept off the public site by the workflow's allowlist, not by this
+# file; those are separate concerns.
+_site/
+.gstack/
