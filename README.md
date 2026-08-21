@@ -39,22 +39,3 @@ Kept running to plan.
 
 Kuala Lumpur, Malaysia
 Nasi Forge PLT · Reg. No. 202204001348 (LLP0031626-LGN)
-
----
-
-## About this repository
-
-The site is one hand-written page. No framework, no bundler, no build step, no npm — the only
-third-party request it makes is Google Fonts.
-
-**Run it locally** from the project root:
-
-```
-python3 -m http.server 4567
-```
-
-Then open <http://localhost:4567>. Any static file server works; edit the files and reload.
-
-**Deploying** happens automatically: every push to `main` publishes to GitHub Pages at
-<https://nasiforge.github.io/>. The file layout, the design provenance, the porting notes and
-the steps for moving to a custom domain are all in **[docs/website.md](docs/website.md)**.
