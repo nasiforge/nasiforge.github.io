@@ -25,8 +25,8 @@ Kept running to plan.
 
 | | | |
 |---|---|---|
-| **Jeannette Goon** | Supreme Ruler | Partner since 2022. Strategy and product. |
-| **Faris Roslan** | CTO | Full-stack developer. Builds the things. |
+| **Jeannette Goon** | Supreme Ruler | Co-founded Nasi Forge in 2022. Strategy and product. |
+| **Faris Roslan** | CTO | Co-founded Nasi Forge. Full-stack developer, builds the things. |
 | **Rudzainy Rahman** | Project Manager | UI/UX and Rails. Keeps the work shipping. |
 
 ## Work

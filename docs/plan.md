@@ -134,6 +134,11 @@ Structure:
 
 ### Card data (exact copy — do not paraphrase)
 
+> **Historical.** This table records the eight cards *as the Claude Design artifact drew
+> them*, which is what the port had to reproduce. The live site has since reordered them
+> (services → project → people → contact) and rewritten two bios. `index.html` is the
+> source of truth for content; this table is the source of truth for what was ported.
+
 | # | col/row | align / justify | extra | max-w | delay | float | label | title (size) | body |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 1 / 1 | start / start | — | 244 | .35s | 11s -1.4s | Project | `sama2.my` → https://sama2.my (21px, link, `target=_blank rel=noopener`) | A link-in-bio platform, built and run in-house. |
