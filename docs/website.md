@@ -192,6 +192,12 @@ Porting it meant removing that runtime entirely:
   must always hold its own content: ~162px for the flow bar, and 133px plus the 4vh offset
   for the absolutely placed desktop lockup. **Keep both under 172px** or the band stops
   matching the token and the steam drifts off the rice line.
+- **The brand leads the page in flow, and closes it on desktop.** `.brand` sits before
+  `<main>` in the DOM so it is a masthead on tablet and phone; on desktop it is absolutely
+  positioned back into the rice band. Because it now *precedes* `.ground`, and `.ground`
+  paints an opaque rice background, `.brand` needs `z-index: 2` at the desktop breakpoint —
+  without it the lockup is painted over and vanishes. Geometry checks do not catch this;
+  only looking at a screenshot does.
 - **The brand lockup is a bar in flow, a stack on desktop.** Stacked it measures ~200px,
   which no viewport under 1000px tall can give 20vh to — that is why the band used to be
   29% of a tablet screen. Laid out as a row (mark beside tagline, corners beneath) it is

@@ -221,16 +221,17 @@ p { margin: 0; }
    card's width in the desktop scatter — so it is read only from 1100px. */
 
 .cell--1 {
-  --w: 226px;
+  --w: 250px;
   --title-size: 17px;
   --title-lh: 1.3;
+  --body-lh: 1.6;
   --in-delay: 0.35s;
   --float-dur: 11s;
   --float-delay: -1.4s;
 }
 
 .cell--2 {
-  --w: 222px;
+  --w: 226px;
   --title-size: 17px;
   --title-lh: 1.3;
   --in-delay: 0.75s;
@@ -239,7 +240,7 @@ p { margin: 0; }
 }
 
 .cell--3 {
-  --w: 226px;
+  --w: 222px;
   --title-size: 17px;
   --title-lh: 1.3;
   --in-delay: 1.15s;
@@ -248,25 +249,25 @@ p { margin: 0; }
 }
 
 .cell--4 {
-  --w: 244px;
-  --title-size: 21px;
-  --title-lh: 1.15;
+  --w: 226px;
+  --title-size: 17px;
+  --title-lh: 1.3;
   --in-delay: 0.95s;
   --float-dur: 12s;
   --float-delay: -7s;
 }
 
 .cell--5 {
-  --w: 232px;
-  --title-size: 19px;
-  --title-lh: 1.2;
+  --w: 244px;
+  --title-size: 21px;
+  --title-lh: 1.15;
   --in-delay: 1.9s;
   --float-dur: 9.5s;
   --float-delay: -6.3s;
 }
 
 .cell--6 {
-  --w: 218px;
+  --w: 232px;
   --title-size: 19px;
   --title-lh: 1.2;
   --in-delay: 2.2s;
@@ -275,7 +276,7 @@ p { margin: 0; }
 }
 
 .cell--7 {
-  --w: 238px;
+  --w: 218px;
   --title-size: 19px;
   --title-lh: 1.2;
   --in-delay: 2.5s;
@@ -284,10 +285,9 @@ p { margin: 0; }
 }
 
 .cell--8 {
-  --w: 250px;
-  --title-size: 17px;
-  --title-lh: 1.3;
-  --body-lh: 1.6;
+  --w: 238px;
+  --title-size: 19px;
+  --title-lh: 1.2;
   --in-delay: 1.5s;
   --float-dur: 14s;
   --float-delay: -2.1s;
@@ -384,10 +384,14 @@ p { margin: 0; }
   pointer-events: none;
 }
 
+/* A masthead in flow layouts, the bottom lockup on desktop. As a direct child of the
+   flex-column .stage it stretches full width, so it centres its own contents. */
 .brand {
   margin: 0;
+  padding: 30px 20px 4px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   animation: nf-logo-in-flow 1.4s var(--ease) 0.05s both;
 }
@@ -520,11 +524,16 @@ footer {
   /* Back to the centred stack the design draws. The base lays the lockup out as a bar
      so it fits a 20vh band in flow; with the band absolutely positioned here there is
      room for the original arrangement. */
+  /* z-index is load-bearing. .brand has to precede .ground in the DOM so it can lead the
+     page in flow layouts, but here both are absolutely positioned and .ground paints its
+     opaque rice background — without this the lockup is painted over and disappears. */
   .brand {
     position: absolute;
     left: 50%;
     bottom: 4vh;
+    z-index: 2;
     margin: 0;
+    padding: 0;
     flex-direction: column;
     gap: 18px;
     animation-name: nf-logo-in;
