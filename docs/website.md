@@ -1,7 +1,7 @@
 # The website — technical notes
 
-Everything about how [nasiforge.com](https://nasiforge.com) is built, deployed and where it
-came from. For what Nasi Forge does as a business, see the [README](../README.md).
+Everything about how [nasiforge.github.io](https://nasiforge.github.io/) is built, deployed
+and where it came from. For what Nasi Forge does as a business, see the [README](../README.md).
 
 ## Stack
 
@@ -32,7 +32,6 @@ docs/plan.md                     the porting plan
 docs/website.md                  this file
 .design-source/                  the original design artifact, verbatim — reference only
 
-CNAME                            binds the deployment to nasiforge.com
 .nojekyll                        never run the published output through Jekyll
 robots.txt                       allows everything, points at the sitemap
 sitemap.xml                      the single URL
@@ -41,8 +40,12 @@ sitemap.xml                      the single URL
 
 ## Deploy
 
-The site is published to GitHub Pages on **nasiforge.com** by
+The site is published to GitHub Pages at **<https://nasiforge.github.io/>** by
 `.github/workflows/deploy.yml`, on every push to `main` and on demand from the Actions tab.
+
+The repo is named `nasiforge.github.io`, which makes it the organisation's Pages site: it is
+served from the domain **root**, not a `/repo-name/` subpath. Every asset path in the page is
+relative, so it works either way, but that is why nothing needs a base path.
 
 There is still no build step. The workflow copies `index.html`, `assets/` and the four Pages
 control files into `_site/` and uploads that directory as the Pages artifact.
@@ -51,21 +54,23 @@ record but never reach the web. The copy list is an *allowlist*: a new top-level
 published until someone names it in the workflow, which is why a stray reference file cannot
 leak by accident.
 
-First-time setup, in this order:
+Pages is configured with **Settings → Pages → Source: GitHub Actions** (`build_type:
+workflow`). With the default "Deploy from a branch" the `configure-pages` step fails outright
+with `Get Pages site failed` — that is the most common reason a first deploy goes red.
 
-**1. Create the repo and push.**
+Branch-based deploys would also serve the repository root, which would publish
+`.design-source/` (including the 69KB DC runtime) and `docs/`. The Actions flow is what keeps
+them tracked but unpublished.
 
-```
-git remote add origin https://github.com/nasiforge/nasi-forge-website.git
-git push -u origin main
-```
+## Moving to nasiforge.com later
 
-**2. Settings → Pages → Source: GitHub Actions.**
+Not set up yet, and deliberately so: **a `CNAME` file inside the artifact sets the Pages
+custom domain, and Pages then redirects `nasiforge.github.io` to it.** Ship one before DNS is
+repointed and the site is unreachable at both addresses.
 
-Not "Deploy from a branch". The workflow does nothing useful until this is set, and the
-deploy step fails outright. This is the most common reason a first deploy goes red.
+When you do want the custom domain, in this order:
 
-**3. Point DNS at GitHub.** Four `A` records and four `AAAA` records for the apex, plus a
+**1. Point DNS at GitHub** — four `A` records and four `AAAA` records for the apex, plus a
 `CNAME` for `www`:
 
 ```
@@ -81,19 +86,20 @@ CNAME  www             nasiforge.github.io
 ```
 
 The `www` record points at `nasiforge.github.io` — the bare organisation domain, **without**
-the repository name. Check propagation with `dig +short nasiforge.com` before expecting the
-domain to serve anything.
+the repository name. Confirm with `dig +short nasiforge.com` before going further. At the time
+of writing the apex still resolves to `103.169.142.0`, so check what that is serving first.
 
-**4. Settings → Pages → Enforce HTTPS**, once the certificate has been issued.
+**2. Add the `CNAME` file back** — a file containing exactly `nasiforge.com`, plus the line
+`cp CNAME _site/` in the workflow's assemble step. It has to be *inside* the uploaded
+artifact; sitting in the repo root does nothing.
 
-The checkbox is greyed out until DNS propagates and GitHub finishes provisioning the
-certificate. That can take anywhere from a few minutes to about 24 hours. It being
-unavailable right after you set the DNS is expected, not a fault — come back to it.
+**3. Update the absolute URLs** in `index.html` (`canonical`, `og:url`, `og:image`,
+`twitter:image`), `robots.txt` and `sitemap.xml`, which currently all point at
+`https://nasiforge.github.io/`.
 
-The `CNAME` file is what binds the artifact to the domain, and it has to be *inside* the
-uploaded artifact, not just in the repo root — the workflow copies it in. Entering the
-domain in Settings → Pages as well is harmless and makes the settings UI show the right
-value.
+**4. Settings → Pages → Enforce HTTPS**, once the certificate has been issued. The checkbox is
+greyed out until DNS propagates and GitHub finishes provisioning — anywhere from a few minutes
+to about 24 hours. It being unavailable right after you set DNS is expected, not a fault.
 
 ## Where the design came from
 

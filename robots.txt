@@ -1,5 +1,5 @@
-# https://nasiforge.com/robots.txt
+# https://nasiforge.github.io/robots.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://nasiforge.com/sitemap.xml
+Sitemap: https://nasiforge.github.io/sitemap.xml

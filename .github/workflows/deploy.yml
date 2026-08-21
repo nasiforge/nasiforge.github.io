@@ -1,4 +1,4 @@
-# Publish the Nasi Forge site to GitHub Pages on the custom domain nasiforge.com.
+# Publish the Nasi Forge site to GitHub Pages at https://nasiforge.github.io/.
 #
 # This uses the modern Pages *artifact* flow (configure-pages -> upload-pages-artifact ->
 # deploy-pages), not the legacy gh-pages branch. Nothing is committed back to the repo.
@@ -64,9 +64,13 @@ jobs:
           cp index.html  _site/
           cp -R assets   _site/assets
 
-          # Pages control files. These have to be inside the artifact — a CNAME sitting
+          # Pages control files. These have to be inside the artifact — a file sitting
           # only in the repo root does nothing when what gets published is _site/.
-          cp CNAME       _site/   # binds the deployment to nasiforge.com
+          #
+          # There is deliberately NO CNAME here. A CNAME in the artifact sets the Pages
+          # custom domain, and Pages then redirects the default nasiforge.github.io URL
+          # to it — so shipping one before DNS is repointed makes the site unreachable at
+          # both addresses. See docs/website.md before adding it back.
           cp .nojekyll   _site/   # belt-and-braces: never run the output through Jekyll
           cp robots.txt  _site/
           cp sitemap.xml _site/

@@ -6,7 +6,7 @@ Nasi Forge is a digital studio in Kuala Lumpur, Malaysia, established 2022. We b
 mobile products, and we advise organizations on how to plan, run and communicate the digital
 projects they depend on.
 
-This repository holds the source of our website, **[nasiforge.com](https://nasiforge.com)**.
+This repository holds the source of our website, **[nasiforge.github.io](https://nasiforge.github.io/)**.
 
 ---
 
@@ -55,6 +55,6 @@ python3 -m http.server 4567
 
 Then open <http://localhost:4567>. Any static file server works; edit the files and reload.
 
-**Deploying** happens automatically: every push to `main` publishes to GitHub Pages on
-nasiforge.com. First-time setup, the file layout, the design provenance and the porting notes
-are all in **[docs/website.md](docs/website.md)**.
+**Deploying** happens automatically: every push to `main` publishes to GitHub Pages at
+<https://nasiforge.github.io/>. The file layout, the design provenance, the porting notes and
+the steps for moving to a custom domain are all in **[docs/website.md](docs/website.md)**.
