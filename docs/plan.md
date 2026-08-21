@@ -47,7 +47,9 @@ nasi-forge-website/
 │   └── img/
 │       ├── nasi-forge-logo.png   # cropped 275×210, transparent
 │       └── og-card.png           # 1200×630 social card
-├── docs/plan.md
+├── docs/
+│   ├── plan.md
+│   └── website.md      # technical notes
 ├── README.md
 └── .design-source/       # untouched import, reference only
 ```
@@ -88,8 +90,9 @@ Serve with `python3 -m http.server 4567` from the project root.
 ```
 
 7. Port the five keyframes verbatim: `nf-rise`, `nf-sway`, `nf-float`, `nf-in`, `nf-logo-in`.
-8. `README.md`: what it is, how to run, where the design source came from, what changed
-   from the DC original.
+8. `README.md`: business-facing front page (what Nasi Forge does, services, team, contact).
+   `docs/website.md`: stack, how to run, deploy, design provenance, what changed from the
+   DC original.
 
 **Done when:** the folder exists, both images verify, `index.html` is a valid empty shell
 that loads the CSS and fonts.
