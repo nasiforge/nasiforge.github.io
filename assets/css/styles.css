@@ -8,7 +8,7 @@
 
    Mobile-first: everything outside a media query is the phone composition —
    one column of cards, normal flow, the page scrolls. Two min-width
-   breakpoints build up from there; 1100px assembles the 4 x 2 scatter.
+   breakpoints build up from there; 1100px assembles the 4 x 3 lattice.
    Order: tokens, base/reset, keyframes, components, breakpoints, hover/focus,
    pointer capability, reduced motion — later sections rely on it.
    ========================================================================== */
@@ -202,7 +202,7 @@ p { margin: 0; }
 }
 
 /* --------------------------------------------------------------------------
-   Card grid — one stacked column, two from 720px, the 4 x 2 scatter at 1100px
+   Card grid — one stacked column, two from 720px, the 4 x 3 lattice at 1100px
    -------------------------------------------------------------------------- */
 
 .grid {
@@ -273,6 +273,24 @@ p { margin: 0; }
 }
 
 .cell--6 {
+  --w: 240px;
+  --title-size: 21px;
+  --title-lh: 1.15;
+  --in-delay: 2.05s;
+  --float-dur: 12.2s;
+  --float-delay: -3.7s;
+}
+
+.cell--7 {
+  --w: 246px;
+  --title-size: 20px;
+  --title-lh: 1.15;
+  --in-delay: 1.7s;
+  --float-dur: 10.8s;
+  --float-delay: -9.2s;
+}
+
+.cell--8 {
   --w: 232px;
   --title-size: 19px;
   --title-lh: 1.2;
@@ -281,7 +299,7 @@ p { margin: 0; }
   --float-delay: -4.4s;
 }
 
-.cell--7 {
+.cell--9 {
   --w: 218px;
   --title-size: 19px;
   --title-lh: 1.2;
@@ -290,7 +308,7 @@ p { margin: 0; }
   --float-delay: -8.1s;
 }
 
-.cell--8 {
+.cell--10 {
   --w: 238px;
   --title-size: 19px;
   --title-lh: 1.2;
@@ -538,23 +556,34 @@ footer {
     top: 0;
     left: 0;
     right: 0;
-    height: max(240px, calc(96vh - 230px));
+    height: max(340px, calc(96vh - 230px));
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
     justify-content: normal;
-    gap: 42px 18px;
+    gap: 26px 18px;
     padding: 22px 26px 0;
   }
 
-  /* The scatter itself. The top row keeps .cell's `align-self: start`. */
-  .cell--1 { grid-column: 1; grid-row: 1; justify-self: start; }
-  .cell--2 { grid-column: 2; grid-row: 1; justify-self: center; }
-  .cell--3 { grid-column: 3; grid-row: 1; justify-self: end; }
-  .cell--4 { grid-column: 4; grid-row: 1; justify-self: end; }
-  .cell--5 { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; margin-left: 14px; }
-  .cell--6 { grid-column: 2; grid-row: 2; align-self: end; justify-self: center; margin-bottom: 12px; }
-  .cell--7 { grid-column: 3; grid-row: 2; align-self: end; justify-self: start; }
-  .cell--8 { grid-column: 4; grid-row: 2; align-self: end; justify-self: end; }
+  /* Three bands, one per kind of card: services across the top, projects through the
+     middle, people along the bottom. Every card is flush to the left edge of its column
+     (`justify-self: start`), so the composition reads down four clean verticals; the
+     variation is vertical instead — the rows hang from the top, the middle and the
+     bottom of their tracks. The two empty slots sit on a diagonal, top-left of the
+     projects row and bottom-right of the people row, which is what keeps three full
+     rows from reading as a table and leaves the steam a way through on both sides.
+     The top row keeps .cell's `align-self: start`. */
+  .cell { justify-self: start; }
+
+  .cell--1 { grid-column: 1; grid-row: 1; }
+  .cell--2 { grid-column: 2; grid-row: 1; }
+  .cell--3 { grid-column: 3; grid-row: 1; }
+  .cell--4 { grid-column: 4; grid-row: 1; }
+  .cell--5 { grid-column: 2; grid-row: 2; align-self: center; }
+  .cell--6 { grid-column: 3; grid-row: 2; align-self: center; }
+  .cell--7 { grid-column: 4; grid-row: 2; align-self: center; }
+  .cell--8 { grid-column: 1; grid-row: 3; align-self: end; }
+  .cell--9 { grid-column: 2; grid-row: 3; align-self: end; }
+  .cell--10 { grid-column: 3; grid-row: 3; align-self: end; }
 
   .card { max-width: var(--w); }
 
@@ -669,6 +698,14 @@ footer {
    beats any normal declaration, so dimming .cell would silently do nothing.
    nf-float only animates `transform`, leaving .cell__float's opacity free to
    be set and transitioned. */
+/* An opening card grows past its row track on short desktop windows, and the three-row
+   lattice puts a neighbouring row within reach of the overflow. Grid items take z-index
+   without being positioned, so lifting the active cell keeps the card that is opening on
+   top of the ones it grows over — it reads as floating forward rather than clipping under
+   a later sibling. Outside the hover query so keyboard focus gets the same treatment. */
+.cell:has(.card:hover),
+.cell:has(.card:focus-within) { z-index: 3; }
+
 .cell__float {
   position: relative;
   /* Forces a stacking context so the plume's z-index: -1 stays behind the card and does
@@ -706,8 +743,9 @@ a:focus-visible {
 
 @media (hover: hover) and (pointer: fine) {
 
-  /* :focus-within gives keyboard parity — the two cards holding links
-     (sama2.my, hello@nasiforge.com) open on Tab exactly as they do on hover. */
+  /* :focus-within gives keyboard parity — the four cards holding links
+     (hello@nasiforge.com, sama2.my, diveos.mv, revotickets.my) open on Tab exactly as
+     they do on hover. */
 
   .card:hover,
   .card:focus-within {

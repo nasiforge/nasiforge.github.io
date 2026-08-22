@@ -33,6 +33,12 @@ Kept running to plan.
 
 **[sama2.my](https://sama2.my)** — a link-in-bio platform, built and run in-house.
 
+**[diveos.mv](https://diveos.mv)** — a dive centre management platform: bookings, sessions,
+instructors, invoicing.
+
+**[revotickets.my](https://revotickets.my)** — an event ticketing platform: venues, seat maps,
+shows.
+
 ## Contact
 
 <hello@nasiforge.com>
