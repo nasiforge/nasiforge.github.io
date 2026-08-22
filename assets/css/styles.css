@@ -120,6 +120,15 @@ a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   from { transform: translateX(-1em); }
   to   { transform: translateX(1em); }
 }
+/* The tumble. A wisp that only rises and slides reads as a flat cutout being
+   dragged upward; rotating it while it swells on one axis and thins on the
+   other makes it turn as it climbs. `--curl` is set per wisp by steam.js — it
+   is the rotation amplitude, and it scales with the wisp's depth so near wisps
+   tumble harder than far ones. */
+@keyframes nf-curl {
+  from { transform: rotate(calc(var(--curl, 4deg) * -1)) scale(0.95, 1.06); }
+  to   { transform: rotate(var(--curl, 4deg)) scale(1.06, 0.95); }
+}
 @keyframes nf-float {
   from { transform: translate3d(0, -3px, 0) rotate(-0.3deg); }
   to   { transform: translate3d(0, 3px, 0) rotate(0.32deg); }
@@ -197,8 +206,51 @@ p { margin: 0; }
   height: 60vh;
   /* Short bottom fade — the steam has to appear to leave the rice, not materialise
      well above it. The long top fade is what makes it dissipate. */
-  mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 70%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 4%, #000 80%, transparent 100%);
+}
+
+/* The foreground layer — steam passing in front of the cards rather than behind
+   them, which is what stops the cards reading as artwork pinned to a backdrop.
+   It has to clear every other z-index on the stage: .brand takes 2 and a hovered
+   .cell takes 3, and neither .stage nor .grid opens a stacking context (both are
+   positioned but z-index: auto), so all of them compete at the root and 5 wins.
+
+   Off by default, on only from 1100px. This is a contrast guard, not a taste
+   call: a white veil lowers every ratio on the page, and page text (tagline,
+   corner labels) has no headroom for it — see the budget worked out in
+   steam.js. From 1100px every piece of page text sits inside the rice band, so
+   the mask below can fence the layer away from it. In the flow layouts it
+   cannot: the brand leads the page, the cards run full width, and there is no
+   band of the stage that text reliably stays out of. */
+.steam--front {
+  display: none;
+  z-index: 5;
+}
+
+/* Full height, not the column's: these wisps start below the rice line and carry
+   all the way off the top, so the travel is longer than the back field's.
+
+   The bottom of the mask is the other half of the contrast guard. It is fully
+   transparent across the whole rice band and only reaches full strength ~110px
+   above it, so no part of this layer can ever paint over the brand lockup or
+   the corner labels. Keep the first two stops tied to --ground-h — hard-code a
+   px or % value here and the guard silently stops tracking the band. */
+.steam--front .steam__field {
+  bottom: 0;
+  height: 100%;
+  mask-image: linear-gradient(to top,
+    transparent 0,
+    transparent calc(var(--ground-h) + 20px),
+    #000 calc(var(--ground-h) + 110px),
+    #000 62%,
+    transparent 100%);
+  -webkit-mask-image: linear-gradient(to top,
+    transparent 0,
+    transparent calc(var(--ground-h) + 20px),
+    #000 calc(var(--ground-h) + 110px),
+    #000 62%,
+    transparent 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -550,6 +602,10 @@ footer {
 
   /* Starts at the rice line and fills the rest of the viewport. */
   .steam__field { bottom: var(--ground-h); height: calc(100vh - var(--ground-h)); }
+
+  /* The width at which page text is confined to the rice band, and therefore the
+     width at which the foreground layer becomes safe. See .steam--front. */
+  .steam--front { display: block; }
 
   .grid {
     position: absolute;

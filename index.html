@@ -37,9 +37,15 @@
 
     <h1 class="sr-only">Nasi Forge</h1>
 
-    <!-- Decorative steam. Wisps are injected into .steam__field by assets/js/steam.js. -->
+    <!-- Decorative steam, in two layers. Wisps are injected into both fields by
+         assets/js/steam.js. The front layer passes over the cards; DOM order is
+         irrelevant to that, the z-index in the stylesheet is what orders them. -->
     <div class="steam" aria-hidden="true">
       <div class="steam__field"></div>
+    </div>
+
+    <div class="steam steam--front" aria-hidden="true">
+      <div class="steam__field steam__field--front"></div>
     </div>
 
     <div class="brand">
