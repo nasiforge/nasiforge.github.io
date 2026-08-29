@@ -54,7 +54,7 @@ nasi-forge-website/
 └── .design-source/       # untouched import, reference only
 ```
 
-Serve with `python3 -m http.server 4567` from the project root.
+Serve with `ruby -run -e httpd . -p 4567` from the project root.
 
 ---
 
@@ -284,7 +284,7 @@ legible, scrollable, and no card is clipped or overlapping.
 ## Task 5 — QA
 
 Use the `/browse` skill (per the workspace CLAUDE.md — never the Chrome MCP tools) against
-`python3 -m http.server 4567`:
+`ruby -run -e httpd . -p 4567`:
 
 1. Screenshot 1440×900, 1280×800, 768×1024, 390×844.
 2. Console must be clean — zero errors, zero 404s (check the network log for the font

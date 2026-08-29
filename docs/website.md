@@ -14,11 +14,12 @@ Grotesk + JetBrains Mono).
 From the project root:
 
 ```
-python3 -m http.server 4567
+ruby -run -e httpd . -p 4567
 ```
 
-Then open <http://localhost:4567>. Any static file server works — there is nothing to
-compile. Edit the files and reload.
+Then open <http://localhost:4567>. That is Ruby's built-in WEBrick static server (`-run -e httpd`),
+which ships with Ruby 3.4 here. Any static file server works — there is nothing to compile. Edit the
+files and reload.
 
 ## Layout
 
