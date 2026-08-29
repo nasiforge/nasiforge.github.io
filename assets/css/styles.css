@@ -415,12 +415,18 @@ p { margin: 0; }
 
 .card--quiet .card__label { margin-bottom: 8px; }
 
+/* The fallbacks are load-bearing, not cosmetic. .card sets `font-size: 0` at 720px+ to
+   collapse the body (the disclosure trick), and .card__title inherits from it. If a cell
+   is ever missing its --title-size token — a new .cell--N whose metrics block hasn't
+   shipped yet, or an old cached stylesheet paired with newer markup — `var(--title-size)`
+   is invalid and the title silently inherits that 0 and vanishes, leaving only the label.
+   The fallback keeps a title readable no matter what, so a missing token can never zero it. */
 .card__title {
   font-family: var(--font-sans);
-  font-size: var(--title-size);
+  font-size: var(--title-size, 19px);
   font-weight: 500;
   letter-spacing: -0.01em;
-  line-height: var(--title-lh);
+  line-height: var(--title-lh, 1.2);
 }
 
 .card__body {
