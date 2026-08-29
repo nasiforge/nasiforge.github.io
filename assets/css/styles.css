@@ -369,6 +369,15 @@ p { margin: 0; }
   --float-delay: -2.1s;
 }
 
+.cell--11 {
+  --w: 248px;
+  --title-size: 20px;
+  --title-lh: 1.15;
+  --in-delay: 1.6s;
+  --float-dur: 11.3s;
+  --float-delay: -5.6s;
+}
+
 /* --------------------------------------------------------------------------
    Card
    -------------------------------------------------------------------------- */
@@ -624,9 +633,9 @@ footer {
      middle, people along the bottom. Every card is flush to the left edge of its column
      (`justify-self: start`), so the composition reads down four clean verticals; the
      variation is vertical instead — the rows hang from the top, the middle and the
-     bottom of their tracks. The two empty slots sit on a diagonal, top-left of the
-     projects row and bottom-right of the people row, which is what keeps three full
-     rows from reading as a table and leaves the steam a way through on both sides.
+     bottom of their tracks. Services and projects run the full four columns; the people
+     row leaves its bottom-right slot empty, which keeps three full rows from reading as
+     a table and leaves the steam a way through on the right.
      The top row keeps .cell's `align-self: start`. */
   .cell { justify-self: start; }
 
@@ -634,6 +643,7 @@ footer {
   .cell--2 { grid-column: 2; grid-row: 1; }
   .cell--3 { grid-column: 3; grid-row: 1; }
   .cell--4 { grid-column: 4; grid-row: 1; }
+  .cell--11 { grid-column: 1; grid-row: 2; align-self: center; }
   .cell--5 { grid-column: 2; grid-row: 2; align-self: center; }
   .cell--6 { grid-column: 3; grid-row: 2; align-self: center; }
   .cell--7 { grid-column: 4; grid-row: 2; align-self: center; }
